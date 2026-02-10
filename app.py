@@ -1,17 +1,16 @@
-from flask import Flask, jsonify
-import json
+from flask import Flask, request, jsonify
+from pymongo import MongoClient
 
-app = Flask(__name__)
+client = MongoClient("mongodb://localhost:27017/")
+db = client.todo_db
+collection = db.items
 
-@app.route("/")
-def home():
-    return "Flask App Running"
-
-@app.route("/api")
-def api():
-    with open("data.json") as f:
-        data = json.load(f)
-    return jsonify(data)
-
-if __name__ == "__main__":
-    app.run(debug=True)
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo():
+    data = request.json
+    item = {
+        "itemName": data["itemName"],
+        "itemDescription": data["itemDescription"]
+    }
+    collection.insert_one(item)
+    return jsonify({"message": "Item stored"})
