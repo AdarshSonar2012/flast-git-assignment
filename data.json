@@ -1,3 +1,4 @@
 {
-  "message": "Hello from API"
+  "message": "updated API response",
+  "status": "success"
 }
